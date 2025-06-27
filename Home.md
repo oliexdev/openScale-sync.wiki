@@ -2,6 +2,6 @@
 
 _Synchronize your openScale measurements with external services_
 
-* [Privacy Police](Privacy-Policy)
+* [Privacy Policy](Privacy-Policy)
 * [MQTT 3.1 support](MQTT-support)
 * [wger support](wger-support)
