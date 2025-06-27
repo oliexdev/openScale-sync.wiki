@@ -43,7 +43,7 @@ Being an open-source application under the GPL, the source code for openScale sy
 
 I may update this Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page and potentially through the app's release notes or project repository.
 
-This policy is effective as of 27. June 2025
+This policy is effective as of 27th June 2025
 
 ## Contact Us
 
