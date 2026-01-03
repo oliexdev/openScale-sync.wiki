@@ -1,29 +1,107 @@
-The payload is formatted in JSON notation. The measurement reference is the Unix date/time in milliseconds.
+The payload is formatted in JSON notation. All measurement data is associated with a user ID from the openScale app.
 
-Currently only the weight of an user is transmitted. You could test the openScale sync MQTT support for example using [CloudMQTT](https://www.cloudmqtt.com/).
+You can test the openScale sync MQTT support using any MQTT 5 compatible broker, like the public broker from HiveMQ.
 
-_Note: openScale supports only MQTT 3.1 **not** MQTT 5.x_
+> [!NOTE]
+> openScale sync uses the MQTT 5 protocol.
 
-**Adding a measurement**
+> [!IMPORTANT]
+> The date and time are represented as a Unix timestamp in milliseconds. Weight is in kilograms (kg), while body fat, muscle mass, and body water are all in percent (%). Conversions to other units must be handled by the respective program.
 
-topic `openScaleSync/measurements/insert`
 
-payload `{"date":1572082380000,"weight":80.0}`
+## Topics & Payloads
 
-**Update a measurement**
+### Add a measurement
 
-topic `openScaleSync/measurements/update`
+This is published when a new measurement is saved in openScale.
 
-payload `{"date":1572082380000,"weight":120.0}`
+* Topic: `openScaleSync/measurements/insert`
+* Payload:
+```JSON
+{
+  "userId": 1,      
+   "weight": 80.5,
+  "date": "2025-12-27T10:30:00+0100",
+  "fat": 22.5,
+  "muscle": 35.1,
+  "water": 55.8
+}
+```
 
-**Delete a measurement**
+### Update a measurement
 
-topic `openScaleSync/measurements/delete`
+This is published when an existing measurement is edited.
 
-payload `{"date":1572082380000}`
+* Topic: `openScaleSync/measurements/update`
+* Payload: (Same format as insert)
 
-**Clear all measurements**
+```JSON
+{
+  "userId": 1,
+  "weight": 81.0,
+  "date": "2025-12-27T10:30:00+0100",
+  "fat": 22.4
+}
+```
 
-topic `openScaleSync/measurements/clear`
+### Delete a measurement
 
-payload `true`
+This is published when a measurement is deleted.
+
+* Topic: `openScaleSync/measurements/delete`
+* Payload:
+
+```JSON
+{
+  "userId": 1,
+  "dateTime": "2025-12-27T10:30:00+0100"
+}
+```
+
+### Clear all measurements
+
+This is published when all measurements for a user are deleted from within openScale.
+
+* Topic: `openScaleSync/measurements/clear`
+* Payload: `true`
+
+### Last (latest) measurement
+
+This topic always contains the most recent measurement and is updated after any insert, update, or delete operation. This is useful for dashboards or services like Home Assistant that only need to display the current state. This message is sent with the retain flag set to true.
+
+* Topic: `openScaleSync/measurements/last`
+* Payload: (Same format as insert, or an empty payload if no measurements exist)
+
+```JSON
+{
+  "userId":1,
+  "weight": 81.0,
+  "date": "2025-12-28T11:00:00+0100",
+  "fat": 22.3,
+  "muscle": 35.2,
+  "water": 55.9
+}
+```
+
+### Full Sync
+
+This is published during a manual full synchronization and sends all measurements one by one.
+
+* Topic: `openScaleSync/measurements/all`
+* Payload: (A stream of individual measurement payloads, same format as insert)
+
+## Home Assistant Integration
+
+openScale sync supports MQTT Discovery for Home Assistant. If enabled, the app will automatically publish configuration messages that create and configure sensor entities in Home Assistant for the selected user.
+
+The discovery configuration is published to: `homeassistant/device/openscale/config`
+
+The sensors will listen to the `openScaleSync/measurements/last` topic to get their state updates. The following sensors are created by default:
+
+* Weight
+* Body Fat
+* Muscle Mass
+* Body Water
+* Measurement Date
+
+The payload for the Home Assistant discovery topic includes an origin object with the `sw_version` of the openScale sync app.
