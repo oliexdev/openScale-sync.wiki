@@ -1,9 +1,9 @@
 The payload is formatted in JSON notation. All measurement data is associated with the measurement ID and user ID from the openScale app.
 
-You can test the openScale sync MQTT support using any MQTT 5 compatible broker, like the public broker from HiveMQ.
+You can test the openScale sync MQTT support using any MQTT 5 / 3.1 compatible broker, like the public broker from HiveMQ.
 
 > [!NOTE]
-> openScale sync uses the MQTT 5 protocol.
+> openScale sync uses the MQTT 5 protocol but should also work with MQTT 3.1 protocol.
 
 > [!IMPORTANT]
 > The date and time are represented as a formatted string with timezone information (e.g., `2025-12-27T10:30+0100`). Weight is in kilograms (kg), while body fat, muscle mass, and body water are all in percent (%). Conversions to other units must be handled by the respective program.
