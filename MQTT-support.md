@@ -6,7 +6,7 @@ You can test the openScale sync MQTT support using any MQTT 5 compatible broker,
 > openScale sync uses the MQTT 5 protocol.
 
 > [!IMPORTANT]
-> The date and time are represented as a Unix timestamp in milliseconds. Weight is in kilograms (kg), while body fat, muscle mass, and body water are all in percent (%). Conversions to other units must be handled by the respective program.
+> The date and time are represented as a formatted string with timezone information (e.g., `2025-12-27T10:30+0100`). Weight is in kilograms (kg), while body fat, muscle mass, and body water are all in percent (%). Conversions to other units must be handled by the respective program.
 
 
 ## Topics & Payloads
