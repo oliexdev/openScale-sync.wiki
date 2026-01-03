@@ -1,4 +1,4 @@
-The payload is formatted in JSON notation. All measurement data is associated with the measurement ID from the openScale app.
+The payload is formatted in JSON notation. All measurement data is associated with the measurement ID and user ID from the openScale app.
 
 You can test the openScale sync MQTT support using any MQTT 5 compatible broker, like the public broker from HiveMQ.
 
@@ -19,7 +19,8 @@ This is published when a new measurement is saved in openScale.
 * Payload:
 ```JSON
 {
-  "id": 1,      
+  "id": 1,
+  "userId": 1,           
   "weight": 80.5,
   "date": "2025-12-27T10:30:00+0100",
   "fat": 22.5,
@@ -38,6 +39,7 @@ This is published when an existing measurement is edited.
 ```JSON
 {
   "id": 1,
+  "userId": 1,
   "weight": 81.0,
   "date": "2025-12-27T10:30:00+0100",
   "fat": 22.4
@@ -74,6 +76,7 @@ This topic always contains the most recent measurement and is updated after any 
 ```JSON
 {
   "id":1,
+  "userId": 1,
   "weight": 81.0,
   "date": "2025-12-28T11:00:00+0100",
   "fat": 22.3,
