@@ -35,10 +35,10 @@ openScaleSync/<userId>/measurements/<event>
 where `<event>` is `insert`, `update`, `delete`, `clear`, `last` or `history`. The human-readable
 user name travels inside the JSON payload (`username`); the topic always uses the numeric id.
 
-In addition to the convenience fields `weight` / `fat` / `water` / `muscle`, each measurement payload
-carries a self-describing `values` array containing **all** metric types — including user-defined
-custom ones (`key: "CUSTOM"`). The convenience fields are derived from this array. _(The `values`
-array requires openScale ContentProvider API v2+; see the version note above.)_
+In addition to the convenience fields `weight` / `body_fat` / `water` / `muscle`, each measurement
+payload carries a self-describing `values` array containing **all** metric types — including
+user-defined custom ones (`key: "CUSTOM"`). The convenience fields are derived from this array.
+_(The `values` array requires openScale ContentProvider API v2+; see the version note above.)_
 
 ## Topics & Payloads
 
@@ -48,13 +48,13 @@ Published when a new measurement is saved in openScale.
 
 * Topic: `openScaleSync/<userId>/measurements/insert`
 * Payload:
-```JSON
+```json
 {
   "id": 1,
   "userId": 1,
   "date": "2025-12-27T10:30+0100",
   "weight": 80.5,
-  "fat": 22.5,
+  "body_fat": 22.5,
   "water": 55.8,
   "muscle": 35.1,
   "username": "Alice",
@@ -79,7 +79,7 @@ Published when a measurement is deleted.
 
 * Topic: `openScaleSync/<userId>/measurements/delete`
 * Payload:
-```JSON
+```json
 {
   "dateTime": "2025-12-27T10:30+0100"
 }
@@ -110,16 +110,16 @@ the former `…/measurements/all` stream.**
 
 The header lists the column names/units once (not per row), keeping the payload compact (~10× smaller
 than repeating the full per-measurement JSON). `date` is epoch milliseconds; rows are sorted ascending
-by date; a cell is `null` when that measurement lacks the metric. `weight` / `fat` / `water` /
+by date; a cell is `null` when that measurement lacks the metric. `weight` / `body_fat` / `water` /
 `muscle` are normalized (kg / % / % / %); every other openScale metric — including custom types
 (`custom_<id>`) — appears as an additional column.
 
 * Topic: `openScaleSync/<userId>/measurements/history`
 * Payload:
-```JSON
+```json
 {
-  "fields": ["date", "weight", "fat", "water", "muscle", "waist", "custom_5"],
-  "units":  { "weight": "kg", "fat": "%", "water": "%", "muscle": "%", "waist": "cm", "custom_5": "cm" },
+  "fields": ["date", "weight", "body_fat", "water", "muscle", "waist", "custom_5"],
+  "units":  { "weight": "kg", "body_fat": "%", "water": "%", "muscle": "%", "waist": "cm", "custom_5": "cm" },
   "rows": [
     [1735292400000, 80.5, 22.5, 55.8, 35.1, 88.0, null],
     [1735378800000, 81.0, 22.3, 55.9, 35.2, 87.5, 12.0]
@@ -140,8 +140,8 @@ homeassistant/device/openscale_<userId>/config
 
 Each user's device is named `openScale (<username>)` with identifier `openscale_<userId>`, and its
 entities' `unique_id`s are suffixed with `_<userId>` so Home Assistant keeps users separate. The
-sensors read their state from that user's retained `openScaleSync/<userId>/measurements/last` topic.
-The following sensors are created by default:
+sensors read their state from that user's retained `openScaleSync/<userId>/measurements/last` topic
+(e.g. the body-fat sensor uses `value_json.body_fat`). The following sensors are created by default:
 
 * Weight
 * Body Fat
@@ -176,9 +176,9 @@ Assistant's history & statistics cards with their real timestamps.
 1. Install Spook.
 2. Add the blueprint (Settings → Automations & Scenes → Blueprints → Import / create from YAML).
 3. Create **one automation per openScale user**: enter that user's numeric `userId` (the topic path
-   segment) and pick that user's weight / fat / water / muscle sensors. Leave a sensor empty to skip
-   that metric. (The target entities are chosen explicitly because their `entity_id` derives from the
-   user name, not the id.)
+   segment) and pick that user's weight / body-fat / water / muscle sensors. Leave a sensor empty to
+   skip that metric. (The target entities are chosen explicitly because their `entity_id` derives
+   from the user name, not the id.)
 4. Trigger a full **Sync MQTT** in the app. The retained history topic fires the automation, which
    imports each series. Re-running is safe (idempotent per hourly bucket).
 
@@ -240,10 +240,10 @@ max: 10
 variables:
   user_id: !input user_id
   metrics:
-    - { column: "weight", entity: !input weight_entity, unit: "kg" }
-    - { column: "fat",    entity: !input fat_entity,    unit: "%" }
-    - { column: "water",  entity: !input water_entity,  unit: "%" }
-    - { column: "muscle", entity: !input muscle_entity, unit: "%" }
+    - { column: "weight",   entity: !input weight_entity, unit: "kg" }
+    - { column: "body_fat", entity: !input fat_entity,    unit: "%" }
+    - { column: "water",    entity: !input water_entity,  unit: "%" }
+    - { column: "muscle",   entity: !input muscle_entity, unit: "%" }
 
 trigger:
   - platform: mqtt
