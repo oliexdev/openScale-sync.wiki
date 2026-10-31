@@ -30,6 +30,8 @@ openScale sync is built as an Open Source app, licensed under the GNU General Pu
 
   Reading is tied to a setting you control: each service has a synchronization direction, and for Health Connect the default is **Export**, under which the app requests no read permissions at all. Read access is requested only after you set the direction to **Import** or **Both**. Basal metabolic rate is written but never read, because openScale derives it itself.
 
+  **Access to past data** (optional): Health Connect normally lets an app read only measurements from 30 days before its first permission grant onwards. When the direction includes import and your Health Connect version supports it, openScale sync also asks for access to past data, so that older weigh-ins of the same data types can be imported. It reads nothing beyond the data types listed above, and declining it does not affect the synchronization.
+
   Health Connect data is used exclusively to provide the synchronization features described above. It is **never** used for advertising or marketing, **never** sold or transferred to data brokers, information resellers or any other third party, and **never** used to determine credit-worthiness or for lending purposes. It is not used for analytics, and it does not leave your
   device except to the services you yourself enable and configure.
 
@@ -43,6 +45,7 @@ openScale sync is built as an Open Source app, licensed under the GNU General Pu
 
   * **wger** — see the [wger Terms of Service](https://wger.de/en/software/terms-of-service).
   * **Endurain** — a self-hosted fitness tracking server; the privacy terms are those of the instance you connect to.
+  * **SparkyFitness** — a self-hosted fitness and nutrition tracking server; the privacy terms are those of the instance you connect to.
   * **InfluxDB** — a time-series database; the privacy terms are those of the instance you connect to.
   * **MQTT broker** — you choose the broker and are responsible for its privacy policy. This includes brokers you host yourself.
   * **Generic Webhook** — an HTTP endpoint of your choosing; the privacy terms are those of that endpoint.
@@ -83,7 +86,7 @@ openScale sync is built as an Open Source app, licensed under the GNU General Pu
 
   I may update this Privacy Policy from time to time. You are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page and potentially through the app's release notes or project repository.
 
-  This policy is effective as of 12th August 2026
+  This policy is effective as of 31st October 2026
 
   ## Contact Us
 
